@@ -1,0 +1,6 @@
+# Python packages for the Sage notebooks in notebooks/.
+# Prerequisite: SageMath (tested with 10.7), e.g. a conda env `sage`.
+# Install into Sage's Python:
+#   conda activate sage
+#   pip install -r requirements-sage.txt
+rmmvgrav @ git+https://github.com/Joachim-Pomper/RMMVGrav@v0.1.0
