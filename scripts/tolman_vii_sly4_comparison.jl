@@ -54,7 +54,7 @@ const TICK_SIZE = 6
 const ANNOTATION_SIZE = 13
 const LEGEND_LABEL_SIZE = 14
 
-include(joinpath(REPO_ROOT, "src", "background_tolman_vii", "eos_tolman_vii.jl"))
+include(joinpath(REPO_ROOT, "src", "background_spacetimes", "eos_tolman_vii.jl"))
 include(joinpath(REPO_ROOT, "src", "tov_solver", "tov_solver.jl"))
 
 

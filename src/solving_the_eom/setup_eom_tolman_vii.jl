@@ -1,7 +1,7 @@
 using DifferentialEquations
 using OrdinaryDiffEqLowOrderRK: RK4
 
-include(joinpath(@__DIR__, "..", "background_tolman_vii", "background_tolman_vii.jl"))
+include(joinpath(@__DIR__, "..", "background_spacetimes", "tolman_vii.jl"))
 
 
 """
