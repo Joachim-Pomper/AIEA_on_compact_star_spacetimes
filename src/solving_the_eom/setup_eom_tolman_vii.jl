@@ -1,5 +1,4 @@
-using DifferentialEquations
-using OrdinaryDiffEqLowOrderRK: RK4
+using OrdinaryDiffEqLowOrderRK
 
 include(joinpath(@__DIR__, "..", "background_spacetimes", "tolman_vii.jl"))
 

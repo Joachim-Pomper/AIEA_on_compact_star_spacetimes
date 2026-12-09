@@ -1,5 +1,4 @@
-using DifferentialEquations
-using OrdinaryDiffEqLowOrderRK: RK4
+using OrdinaryDiffEqLowOrderRK
 
 """
     Bardeendl(; M, R)
