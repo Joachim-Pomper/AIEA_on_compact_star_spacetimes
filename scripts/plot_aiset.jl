@@ -494,7 +494,8 @@ end
 """
 Plot the contributions `interior` and `exterior` of one AISET component
 against `rho` with y-axis label `ylabel`, and save the figure to
-`FIGURE_DIR` as `filename.pdf` and `filename.png`. With
+`FIGURE_DIR` as `filename.pdf` and to its `png` subfolder as
+`filename.png`. With
 `lower_right = :inset`, an inset in the lower right corner zooms in on the
 exterior and a thin box on the main axis marks the zoomed region; with
 `lower_right = :legend`, a framed legend of `GENERIC_AISET_CURVES` takes its
@@ -603,10 +604,9 @@ function plot_aiset_component(interior, exterior, curves, ylabel, filename;
                labelsize=legend_label_size, tellwidth=false, tellheight=true)
     end
 
-    mkpath(FIGURE_DIR)
-    for extension in ("pdf", "png")
-        CairoMakie.save(joinpath(FIGURE_DIR, filename * "." * extension), fig)
-    end
+    mkpath(joinpath(FIGURE_DIR, "png"))
+    CairoMakie.save(joinpath(FIGURE_DIR, filename * ".pdf"), fig)
+    CairoMakie.save(joinpath(FIGURE_DIR, "png", filename * ".png"), fig)
     println("Wrote $filename (pdf, png) to $FIGURE_DIR")
     return fig
 end

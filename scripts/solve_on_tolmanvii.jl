@@ -467,12 +467,13 @@ end
 """
     save_figure(figure, figure_dir, name)
 
-Save `figure` as `name.pdf` and `name.png` in `figure_dir`.
+Save `figure` as `name.pdf` in `figure_dir` and as `name.png` in its `png`
+subfolder.
 """
 function save_figure(figure, figure_dir, name)
-    for extension in ("pdf", "png")
-        Plots.savefig(figure, joinpath(figure_dir, "$name.$extension"))
-    end
+    mkpath(joinpath(figure_dir, "png"))
+    Plots.savefig(figure, joinpath(figure_dir, "$name.pdf"))
+    Plots.savefig(figure, joinpath(figure_dir, "png", "$name.png"))
     return nothing
 end
 

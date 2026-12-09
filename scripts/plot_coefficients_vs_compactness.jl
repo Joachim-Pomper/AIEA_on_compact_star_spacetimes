@@ -241,7 +241,7 @@ legend_label_size = 14
 Plot a coefficient of both backgrounds against the compactness, with the
 prediction along the full sequence as lines and the numerical solutions of
 the selected stars as markers, and save it to `output_dir` as `filename.pdf`
-and `filename.png`.
+and to its `png` subfolder as `filename.png`.
 """
 function plot_coefficient_vs_compactness(
     tolman_values, constant_values, tolman_solved_values, constant_solved_values, ylabel,
@@ -273,10 +273,9 @@ function plot_coefficient_vs_compactness(
         position=:lb, labelsize=legend_label_size,
     )
 
-    mkpath(output_dir)
-    for extension in ("pdf", "png")
-        CairoMakie.save(joinpath(output_dir, filename * "." * extension), fig)
-    end
+    mkpath(joinpath(output_dir, "png"))
+    CairoMakie.save(joinpath(output_dir, filename * ".pdf"), fig)
+    CairoMakie.save(joinpath(output_dir, "png", filename * ".png"), fig)
     return fig
 end
 

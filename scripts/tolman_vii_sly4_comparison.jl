@@ -86,7 +86,7 @@ end
 """
     save_figure(figure, name)
 
-Save `figure` as PDF and PNG in `FIGURE_DIR`.
+Save `figure` as PDF in `FIGURE_DIR` and as PNG in its `png` subfolder.
 
 # ARGUMENTS
 - `figure::Figure`        : figure to save.
@@ -96,10 +96,9 @@ Save `figure` as PDF and PNG in `FIGURE_DIR`.
 - `Figure`: the saved figure.
 """
 function save_figure(figure::Figure, name::AbstractString)
-    mkpath(FIGURE_DIR)
-    for extension in ("pdf", "png")
-        save(joinpath(FIGURE_DIR, name * "." * extension), figure)
-    end
+    mkpath(joinpath(FIGURE_DIR, "png"))
+    save(joinpath(FIGURE_DIR, name * ".pdf"), figure)
+    save(joinpath(FIGURE_DIR, "png", name * ".png"), figure)
 
     return figure
 end
