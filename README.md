@@ -96,7 +96,10 @@ Data files:
   sequences, and the mass, radius and compactness of the SLy4 star at the causality limit
   (`metadata` attributes).
 - Step 3 writes `outputs/data/tolman_vii_solutions/tolmanvii_conformalon_solutions_<parameters>.h5`
-  and a log file in `logs/` next to it.
+  and a log file in `logs/` next to it. It also saves the figures of
+  `notebooks/conformalon_eom_tolman_vii.ipynb` to
+  `outputs/figures/tolman_vii_solutions/<file name>/`; pass `--save_figures=false` to skip
+  them.
 
 Default parameters: Tolman VII with $\mu = 1$ and one conformally coupled scalar field
 ($\alpha = 3$). Steps 2 and 3 accept `--key=value` arguments; the accepted keys are listed in

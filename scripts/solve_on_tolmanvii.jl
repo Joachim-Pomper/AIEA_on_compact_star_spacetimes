@@ -11,14 +11,16 @@
 #    core Frobenius coefficients c = (c_-1, c_0, c_1, c_2).
 # 3) Uses that map to construct, for both fields (relevant and marginal), the 
 #    solution regular at the core and the solution regular at infinity.
-# 4) Stores everything (no plots) in a single HDF5 file.
+# 4) Stores everything in a single HDF5 file and, unless --save_figures=false,
+#    saves the figures of the reference notebook (pdf, png) to
+#    outputs/figures/tolman_vii_solutions/<output file name>/.
 #
 # Usage:
 #   julia solve_on_tolmanvii.jl [--key=value ...]
 #
 # Recognized keys:
 #   mass_solar, radius_km, mu, b_E, b_F, reltol, abstol, n_profile_points,
-#   output_dir, quiet
+#   output_dir, quiet, save_figures
 # Use --quiet (or --quiet=true) to suppress console progress messages while
 # retaining the log file. Warnings and errors remain visible.
 # The default values reproduce the SLy4 causal-crossing star with a
@@ -30,12 +32,17 @@ pushfirst!(LOAD_PATH, joinpath(REPO_ROOT, ".julia-env"))
 using OrdinaryDiffEqLowOrderRK
 using Dates
 using HDF5
+using Plots: Plots
 
 const EOM_SCRIPT_DIR = joinpath(REPO_ROOT, "src", "solving_the_eom")
 include(joinpath(EOM_SCRIPT_DIR, "regular_expression_eom.jl"))
 include(joinpath(EOM_SCRIPT_DIR, "eom_intial_conditions.jl"))
 include(joinpath(EOM_SCRIPT_DIR, "setup_eom_tolman_vii.jl"))
 include(joinpath(EOM_SCRIPT_DIR, "solve_eom.jl"))
+include(joinpath(REPO_ROOT, "notebooks", "utils", "plotting.jl"))
+
+# The notebook uses the interactive plotly backend; GR writes pdf and png files.
+Plots.gr()
 
 # conversion factor for 1 solar mass into geometric units, 
 # were length is measured in km. 
@@ -56,11 +63,12 @@ const ARGUMENT_DEFAULTS = Dict{String,Any}(
     "n_profile_points" => 2001,
     "output_dir" => joinpath(REPO_ROOT, "outputs", "data", "tolman_vii_solutions"),
     "quiet" => false,
+    "save_figures" => true,
 )
 
 const INTEGER_ARGUMENT_KEYS = ("n_profile_points",)
 const STRING_ARGUMENT_KEYS = ("output_dir",)
-const BOOLEAN_ARGUMENT_KEYS = ("quiet",)
+const BOOLEAN_ARGUMENT_KEYS = ("quiet", "save_figures")
 
 "Parse `--key=value` command line arguments, seeded with `ARGUMENT_DEFAULTS`."
 function parse_script_arguments(args)
@@ -424,3 +432,159 @@ HDF5.h5open(output_path, "w") do file
 end
 
 logmsg("Wrote 8 conformalon solutions to $output_path")
+
+
+# -------------------------------------------------------------------------- #
+# Figures
+# -------------------------------------------------------------------------- #
+
+"""
+    plot_core_coeffs_vs_phi_h(c_i_vec, q_horizon_column, phi_h_values, title)
+
+Plot the core coefficients `c = c_i_vec + q_horizon_column*phi_h` against `phi_h`.
+"""
+function plot_core_coeffs_vs_phi_h(c_i_vec, q_horizon_column, phi_h_values, title)
+    c_values = [c_i_vec .+ q_horizon_column .* phi_h for phi_h in phi_h_values]
+    figure = Plots.plot(;
+        size=(900, 500),
+        xlabel="φₕ",
+        ylabel="c",
+        title=title,
+        legend=:outerright,
+    )
+    for (index, label) in enumerate(("c₋₁", "c₀", "c₁", "c₂"))
+        Plots.plot!(
+            figure, phi_h_values, [c[index] for c in c_values];
+            label=label, color=CHI_PLOT_SERIES_COLORS[index], linewidth=2,
+        )
+    end
+    Plots.hline!(figure, [0.0]; color=:gray, linestyle=:dash, linewidth=1, label=nothing)
+
+    return figure
+end
+
+
+"""
+    save_figure(figure, figure_dir, name)
+
+Save `figure` as `name.pdf` and `name.png` in `figure_dir`.
+"""
+function save_figure(figure, figure_dir, name)
+    for extension in ("pdf", "png")
+        Plots.savefig(figure, joinpath(figure_dir, "$name.$extension"))
+    end
+    return nothing
+end
+
+
+if settings["save_figures"]
+    figure_dir = joinpath(
+        REPO_ROOT, "outputs", "figures", "tolman_vii_solutions", output_basename,
+    )
+    mkpath(figure_dir)
+
+    # Figures of the reference notebook: chi and its derivatives, with the
+    # notebook's legend position for each derivative order.
+    primes = ("", "′", "′′", "′′′")
+    chi_figure_groups = (
+        (
+            "inhomogeneous",
+            "Inhomogeneous conformalon solutions",
+            [
+                "relevant" => relevant_inhomogeneous_solution,
+                "marginal" => marginal_inhomogeneous_solution,
+            ],
+            (:rt, :rb, :rt, :rb),
+        ),
+        (
+            "homogeneous",
+            "Homogeneous conformalon basis solutions",
+            [
+                "chi_inf" => homogeneous_solution_inf,
+                "chi_q"   => homogeneous_solution_q,
+                "chi_h"   => homogeneous_solution_h,
+                "chi_c"   => homogeneous_solution_c,
+            ],
+            (:lt, :right, :rb, :rt),
+        ),
+        (
+            "regular_at_infinity",
+            "Conformalon regular at infinity",
+            [
+                "relevant" => solution_reginf_relevant,
+                "marginal" => solution_reginf_marginal,
+            ],
+            (:right, :right, :right, :right),
+        ),
+        (
+            "regular_at_core",
+            "Conformalon regular at the core",
+            [
+                "relevant" => solution_regc_relevant,
+                "marginal" => solution_regc_marginal,
+            ],
+            (:lt, :lt, :lt, :lt),
+        ),
+    )
+    for (name, title, labeled_solutions, legend_positions) in chi_figure_groups
+        for diff_degree in 0:3
+            figure = plot_chi_solutions(
+                labeled_solutions;
+                legend_position=legend_positions[diff_degree + 1],
+                title="$title, χ$(primes[diff_degree + 1])",
+                figure_size=(900, 500),
+                diff_degree=diff_degree,
+            )
+            save_figure(figure, figure_dir, "$(name)_chi_d$(diff_degree)")
+        end
+    end
+
+    phi_h_values = collect(range(-1.0, 4.0; length=200))
+    q_horizon_column = vec(homogeneous_solution_h.core_coeffs)
+    save_figure(
+        plot_core_coeffs_vs_phi_h(
+            ci_vec_rel, q_horizon_column, phi_h_values,
+            "Core coefficients vs φ_h (relevant, c_r = -1/3)",
+        ),
+        figure_dir,
+        "core_coeffs_vs_phi_h_relevant",
+    )
+    save_figure(
+        plot_core_coeffs_vs_phi_h(
+            ci_vec_mar, q_horizon_column, phi_h_values,
+            "Core coefficients vs φ_h (marginal, c_r = 0)",
+        ),
+        figure_dir,
+        "core_coeffs_vs_phi_h_marginal",
+    )
+
+    save_figure(
+        plot_phi_solutions(
+            [
+                "relevant" => solution_reginf_relevant,
+                "marginal" => solution_reginf_marginal,
+            ];
+            legend_position=:right,
+            title="Conformalon regular at infinity",
+            figure_size=(900, 500),
+        ),
+        figure_dir,
+        "regular_at_infinity_phi",
+    )
+    save_figure(
+        plot_phi_solutions(
+            [
+                "relevant" => solution_regc_relevant,
+                "marginal" => solution_regc_marginal,
+            ];
+            legend_position=:lt,
+            title="Conformalon regular at the core",
+            figure_size=(900, 500),
+            rho_max=6,
+        ),
+        figure_dir,
+        "regular_at_core_phi",
+    )
+
+    logmsg("Saved 20 figures (pdf, png) to $figure_dir")
+end

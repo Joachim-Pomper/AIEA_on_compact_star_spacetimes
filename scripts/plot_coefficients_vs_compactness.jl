@@ -167,6 +167,7 @@ function solve_star(mass_solar, radius_km, mu, b_e, b_f)
         "--b_E=$b_e",
         "--b_F=$b_f",
         "--output_dir=$SOLUTION_DIR",
+        "--save_figures=false",
     ]
     output_lines = readlines(`$(Base.julia_cmd()) $SOLVE_SCRIPT $arguments`)
     output_path = chopprefix(only(filter(startswith("Output file: "), output_lines)),
