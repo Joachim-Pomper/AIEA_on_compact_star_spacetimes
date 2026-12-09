@@ -1,0 +1,65 @@
+# Builds the documentation website (Quarto, see _quarto.yml) and deploys it to GitLab Pages.
+# The notebooks are saved without output: the execute jobs run them, sorted by the
+# kernel language stored in each notebook, and pass the executed copies in executed/ to
+# the pages job.
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+  - execute
+  - deploy
+
+execute-sage-notebooks:
+  stage: execute
+  image:
+    name: sagemath/sagemath:10.7
+    entrypoint: [""]
+  script:
+    # git is needed to install RMMVGrav from its repository.
+    - sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends git
+    - sage -pip install -r requirements-sage.txt
+    - |
+      for notebook in $(grep -l '"language": "sage"' notebooks/*.ipynb); do
+        sage -sh -c "jupyter nbconvert --to notebook --execute --output-dir=executed $notebook"
+      done
+  artifacts:
+    paths:
+      - executed/
+
+execute-julia-notebooks:
+  stage: execute
+  image: julia:1.12.5
+  variables:
+    JULIA_PROJECT: $CI_PROJECT_DIR/.julia-env
+  script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends python3-pip
+    - pip install --break-system-packages nbconvert
+    - |
+      julia -e '
+        using Pkg; Pkg.instantiate()
+        using IJulia; installkernel("Julia", "--project=" * ENV["JULIA_PROJECT"]; specname="julia")'
+    - |
+      for notebook in $(grep -l '"language": "julia"' notebooks/*.ipynb); do
+        jupyter nbconvert --to notebook --execute --output-dir=executed \
+          --ExecutePreprocessor.kernel_name=julia --ExecutePreprocessor.startup_timeout=600 "$notebook"
+      done
+  artifacts:
+    paths:
+      - executed/
+
+pages:
+  stage: deploy
+  image: debian:bookworm-slim
+  variables:
+    QUARTO_VERSION: "1.9.38"
+  script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl
+    - curl -fsSL "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb" -o /tmp/quarto.deb
+    - apt-get install -y -qq /tmp/quarto.deb
+    - cp executed/*.ipynb notebooks/
+    - quarto render
+  artifacts:
+    paths:
+      - public

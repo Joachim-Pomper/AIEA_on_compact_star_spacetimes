@@ -4,3 +4,9 @@ outputs/
 # Jupyter and Sage
 .ipynb_checkpoints/
 *.sage.py
+
+# Quarto build of the documentation website
+/.quarto/
+/public/
+
+**/*.quarto_ipynb

@@ -1,0 +1,36 @@
+/* Computer Modern Unicode sans fonts of the slides, SIL Open Font License (fonts/OFL.txt). */
+
+@font-face {
+    font-family: "CMU Sans Serif";
+    src: url("fonts/cmunss.woff") format("woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "CMU Sans Serif";
+    src: url("fonts/cmunsx.woff") format("woff");
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "CMU Sans Serif";
+    src: url("fonts/cmunsi.woff") format("woff");
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "CMU Sans Serif";
+    src: url("fonts/cmunso.woff") format("woff");
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "CMU Sans Serif Demi Condensed";
+    src: url("fonts/cmunssdc.woff") format("woff");
+    font-weight: 600;
+    font-style: normal;
+}

@@ -145,3 +145,19 @@ repository, so rerun these notebooks only to regenerate them:
 - `conformalon_eom_tolman_vii.ipynb` goes through step 3 interactively.
 - `conformalon_eom_bardeen.ipynb` solves the conformalon equations on a Bardeen background,
   as a check against Numajiri et al.; it is not used in the paper.
+
+## License
+
+- **Code**: MIT License, see [LICENSE](LICENSE). This covers `src/`, `scripts/`,
+  `notebooks/utils/`, the code cells of the notebooks and the files that build the website.
+- **Documentation**, and the text and figures of the notebooks: Creative Commons Attribution
+  4.0 International (CC BY 4.0), as the paper, see [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
+
+Third-party files keep their own licenses:
+
+- `data/eos/`: EOS tables from CompOSE and from Baym, Pethick & Sutherland (1971), see
+  [data/eos/README.md](data/eos/README.md) for the sources.
+- `docs/style/fonts/`: Computer Modern Unicode fonts, SIL Open Font License 1.1, see
+  [OFL.txt](docs/style/fonts/OFL.txt).
+- `notebooks/.meta_scripts/ieee.csl`: IEEE style of the Citation Style Language project,
+  CC BY-SA 3.0.

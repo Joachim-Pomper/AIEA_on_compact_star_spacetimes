@@ -1,0 +1,94 @@
+/*-- scss:defaults --*/
+
+// Colours of the IFPU WZW 2026 slides, blues composited on white as rendered.
+$slide-text:  #241f31;
+$slide-blue:  #4297b8;
+$slide-rule:  #64a8c3;  // title rule: $slide-blue at 80 % opacity
+$slide-bar:   #d8e9f0;  // footer bar
+$slide-panel: #e1eff4;  // panel body
+
+$body-color: $slide-text;
+$primary: $slide-blue;
+$link-color: #2e7a99;  // darker $slide-blue, contrast 4.8:1 on white
+
+$font-family-sans-serif: "CMU Sans Serif", sans-serif;
+$headings-font-family: "CMU Sans Serif Demi Condensed", "CMU Sans Serif", sans-serif;
+$headings-font-weight: 600;
+$headings-color: $slide-text;
+
+$navbar-bg: $slide-bar;
+$navbar-fg: $slide-text;
+$code-color: $slide-text;
+$code-block-bg: $slide-panel;
+
+/*-- scss:rules --*/
+
+// Page title with the blue rule underneath, as on the slides.
+.quarto-title-block h1.title {
+    border-bottom: 3px solid $slide-rule;
+    padding-bottom: 0.2rem;
+}
+
+// Page contents (toc-location: left): a strip on the left edge that slides out
+// on hover, at every window width. Quarto's script sets its top and max-height
+// below the navbar.
+nav#quarto-sidebar {
+    display: flex;  // Quarto hides the sidebar below the lg breakpoint
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    height: 100vh;
+    width: 2rem;
+    padding: 1rem 0 0 1rem;
+    overflow: hidden;
+    background-color: $slide-panel;
+    border-right: 3px solid $slide-rule;
+    transition: width 0.2s ease;
+    z-index: 1000;
+}
+
+// List icon of Bootstrap Icons (bi-list-ul), which Quarto loads on every page.
+nav#quarto-sidebar::before {
+    content: "\f478";
+    position: absolute;
+    top: 0.75rem;
+    left: 0;
+    width: calc(2rem - 3px);
+    text-align: center;
+    font-family: "bootstrap-icons";
+    font-size: 1.2rem;
+}
+
+nav#quarto-sidebar > * {
+    visibility: hidden;
+}
+
+nav#quarto-sidebar:hover {
+    width: 20rem;
+    overflow-y: auto;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.15);
+}
+
+nav#quarto-sidebar:hover::before {
+    content: none;
+}
+
+nav#quarto-sidebar:hover > * {
+    visibility: visible;
+}
+
+// Keep the text clear of the collapsed strip.
+#quarto-content {
+    padding-left: 2rem;
+}
+
+// Let long file paths in tables wrap, so the column widths set in the
+// Markdown take effect.
+td code {
+    overflow-wrap: anywhere;
+}
+
+// Quarto lets links in tables break inside words; keep notebook names whole.
+.table a {
+    word-break: normal;
+}

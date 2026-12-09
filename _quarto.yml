@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: public
+  render:
+    - index.md
+    - docs/*.md
+    - notebooks/*.ipynb
+  resources:
+    - docs/style/fonts/OFL.txt
+
+website:
+  title: "Anomaly-induced effective action in compact stars"
+  navbar:
+    left:
+      - href: index.md
+        text: Overview
+      - docs/setup.md
+      - docs/reproducing_figures.md
+      - docs/notebooks.md
+
+format:
+  html:
+    theme: [cosmo, docs/style/theme.scss]
+    css: docs/style/fonts.css
+    toc: true
+    toc-location: left
+    grid:  # text uses the full window; the contents float over it, see docs/style/theme.scss
+      sidebar-width: 0px
+      margin-width: 0px
+      body-width: 3000px
+    bibliography: literature.bib
+    csl: notebooks/.meta_scripts/ieee.csl
