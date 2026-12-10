@@ -7,7 +7,7 @@ SageMath notebooks derive the anomaly-induced stress-energy tensor (AISET) and i
 at the core, at the stellar surface and at infinity. Julia scripts solve the conformalon
 equations on a Tolman VII star and produce all figures of the paper.
 
-**Documentation:** <https://joachim-pomper.github.io/anomaly_induced_effective_action_in_compact_star_spacetime_background/>
+**Documentation:** <https://joachim-pomper.github.io/AIEA_on_compact_star_spacetimes/>
 (setup, the script behind each figure, and all notebooks with their output).
 
 ## Quick start
