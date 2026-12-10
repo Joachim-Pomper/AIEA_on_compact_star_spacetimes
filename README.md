@@ -26,6 +26,20 @@ julia --project=.julia-env scripts/plot_aiset.jl
 The scripts write data and figures to `outputs/`. The SageMath notebooks need SageMath and
 [RMMVGrav](https://github.com/Joachim-Pomper/RMMVGrav), see the documentation.
 
+## How to cite
+
+If you use this code or its results, please cite the paper (in preparation):
+
+```bibtex
+@unpublished{Pomper:rmv_compact_stars,
+    author = "Pomper, Joachim",
+    title  = "{On the Riegert--Mottola--Vaulin anomaly-induced effective action in compact-star spacetimes with stellar boundary}",
+    note   = "in preparation"
+}
+```
+
+The same reference is in [CITATION.cff](CITATION.cff).
+
 ## License
 
 Code: MIT, see [LICENSE](LICENSE). Documentation, notebook text and figures: CC BY 4.0, see

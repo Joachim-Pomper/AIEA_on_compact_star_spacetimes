@@ -44,6 +44,20 @@ surface to a Schwarzschild exterior.
 - [Notebooks](docs/notebooks.md): an overview of the notebooks, each published here with its
   output.
 
+## How to cite
+
+If you use this code or its results, please cite the paper (in preparation):
+
+```bibtex
+@unpublished{Pomper:rmv_compact_stars,
+    author = "Pomper, Joachim",
+    title  = "{On the Riegert--Mottola--Vaulin anomaly-induced effective action in compact-star spacetimes with stellar boundary}",
+    note   = "in preparation"
+}
+```
+
+The same reference is in [CITATION.cff](CITATION.cff).
+
 ## License
 
 - **Code**: MIT License, see [LICENSE](LICENSE). This covers `src/`, `scripts/`,
