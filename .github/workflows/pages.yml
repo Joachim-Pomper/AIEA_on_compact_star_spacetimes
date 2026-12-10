@@ -1,0 +1,81 @@
+# Builds the documentation website (Quarto, see _quarto.yml) and deploys it to GitHub Pages.
+# The notebooks are saved without output: the execute jobs run them, sorted by the
+# kernel language stored in each notebook, and pass the executed copies in executed/ to
+# the pages job.
+
+name: pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  execute-sage-notebooks:
+    runs-on: ubuntu-latest
+    container:
+      image: sagemath/sagemath:10.7
+      # actions/checkout must write to the workspace, which the image's user sage cannot.
+      options: --user root
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          # git is needed to install RMMVGrav from its repository.
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends git
+          sage -pip install -r requirements-sage.txt
+          for notebook in $(grep -l '"language": "sage"' notebooks/*.ipynb); do
+            sage -sh -c "jupyter nbconvert --to notebook --execute --output-dir=executed $notebook"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: executed-sage
+          path: executed/
+
+  execute-julia-notebooks:
+    runs-on: ubuntu-latest
+    container: julia:1.12.5
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends python3-pip
+          pip install --break-system-packages nbconvert
+          # The context github.workspace is the host path in container jobs; $GITHUB_WORKSPACE
+          # is the path inside the container.
+          export JULIA_PROJECT="$GITHUB_WORKSPACE/.julia-env"
+          julia -e '
+            using Pkg; Pkg.instantiate()
+            using IJulia; installkernel("Julia", "--project=" * ENV["JULIA_PROJECT"]; specname="julia")'
+          for notebook in $(grep -l '"language": "julia"' notebooks/*.ipynb); do
+            jupyter nbconvert --to notebook --execute --output-dir=executed \
+              --ExecutePreprocessor.kernel_name=julia --ExecutePreprocessor.startup_timeout=600 "$notebook"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: executed-julia
+          path: executed/
+
+  pages:
+    needs: [execute-sage-notebooks, execute-julia-notebooks]
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: executed-*
+          merge-multiple: true
+          path: executed
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.38
+      - run: |
+          cp executed/*.ipynb notebooks/
+          quarto render
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - uses: actions/deploy-pages@v5
