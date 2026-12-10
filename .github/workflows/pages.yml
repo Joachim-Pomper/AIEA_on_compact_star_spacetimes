@@ -24,8 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          # git is needed to install RMMVGrav from its repository.
-          apt-get update -qq && apt-get install -y -qq --no-install-recommends git
+          # git and ca-certificates are needed to install RMMVGrav from its repository.
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates git
           sage -pip install -r requirements-sage.txt
           for notebook in $(grep -l '"language": "sage"' notebooks/*.ipynb); do
             sage -sh -c "jupyter nbconvert --to notebook --execute --output-dir=executed $notebook"
