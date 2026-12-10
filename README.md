@@ -8,7 +8,6 @@ at the core, at the stellar surface and at infinity. Julia scripts solve the con
 equations on a Tolman VII star and produce all figures of the paper.
 
 **Documentation:** <https://joachim-pomper.github.io/AIEA_on_compact_star_spacetimes/>
-(setup, the script behind each figure, and all notebooks with their output).
 
 ## Quick start
 
