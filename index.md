@@ -13,7 +13,7 @@ determine the anomaly-induced stress-energy tensor (AISET). The repository compu
 solutions and the AISET for a compact star: a Tolman VII interior, matched at the stellar
 surface to a Schwarzschild exterior.
 
-## What the code does
+## What you will find here
 
 **Symbolic calculations** (SageMath notebooks, using the package
 [RMMVGrav](https://github.com/Joachim-Pomper/RMMVGrav)):
@@ -35,19 +35,6 @@ surface to a Schwarzschild exterior.
 - the asymptotic coefficients of the conformalon as functions of the compactness;
 - the AISET of the solution regular at the core;
 - all figures of the paper.
-
-## Repository layout
-
-| Path | Content |
-| --- | --- |
-| `scripts/` | Julia scripts that produce the data and figures of the paper |
-| `src/` | Julia and Sage code used by the scripts and notebooks |
-| `notebooks/` | SageMath and Julia notebooks: derivations and step-by-step versions of the scripts |
-| `data/eos/` | Third-party EOS tables (SLy4 from CompOSE, BPS crust) |
-| `outputs/` | Generated data (`outputs/data/`) and figures (`outputs/figures/`) |
-| `.julia-env/` | Julia environment (`Project.toml`, `Manifest.toml`) |
-| `requirements-sage.txt` | Python packages for the SageMath notebooks |
-| `literature.bib` | References cited in the notebooks |
 
 ## Pages
 
