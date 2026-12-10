@@ -34,7 +34,7 @@ julia --project=.julia-env scripts/plot_aiset.jl
 ## Parameters
 
 The default parameters are those of the paper: the Tolman VII star with $\mu = 1$ at the
-causality limit, and one conformally coupled scalar field ($\alpha = 3$). Steps 2 and 3
+causality limit, and one conformally coupled scalar field ($\gamma = 3$). Steps 2 and 3
 accept `--key=value` arguments; the header of each script lists the accepted keys. For
 example, to solve on a different star:
 

@@ -35,7 +35,7 @@ include(joinpath(REPO_ROOT, "src", "calculate_aiset", "calculate_aiset.jl"))
 
 const DEFAULT_INPUT_PATH = joinpath(
     REPO_ROOT, "outputs", "data", "tolman_vii_solutions",
-    "tolmanvii_conformalon_solutions_M1p966527_R10p794889_mu1p0_bEm1p8em5_bF5p3em5.h5",
+    "tolmanvii_conformalon_solutions_M1p970243_R10p815284_mu1p0_bEm1p8em5_bF5p3em5.h5",
 )
 const DEFAULT_R_MAX = 3.0
 
@@ -414,9 +414,9 @@ mixed component with upper index `up` and lower index `down`, e.g. `"0"` for
 aiset_curves(up, down=up) = (
     (:relevant, :dodgerblue, :solid,
      "\\frac{1}{2}A^{$(up)}_{$(down)}[\\phi] + B^{$(up)}_{$(down)}[\\phi] - " *
-     "\\alpha C^{$(up)}_{$(down)}[\\phi]"),
+     "\\gamma C^{$(up)}_{$(down)}[\\phi]"),
     (:marginal, :crimson, :solid,
-     "\\frac{1}{2}A^{$(up)}_{$(down)}[\\psi] + (1-\\alpha) C^{$(up)}_{$(down)}[\\psi]"),
+     "\\frac{1}{2}A^{$(up)}_{$(down)}[\\psi] + (1-\\gamma) C^{$(up)}_{$(down)}[\\psi]"),
     (:two_field, :black, :dash,
      "\\langle\\hat{T}^{$(up)}_{$(down)}\\rangle[g;\\phi,\\psi]"),
     (:c_constant_phi, :darkorange, :dot,

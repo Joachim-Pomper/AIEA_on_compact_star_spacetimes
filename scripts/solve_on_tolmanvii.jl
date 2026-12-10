@@ -53,8 +53,8 @@ const SOLAR_MASS_GEOMETRIC_KM = 1.4766250385
 # -------------------------------------------------------------------------- #
 
 const ARGUMENT_DEFAULTS = Dict{String,Any}(
-    "mass_solar" => 1.9665271358529932,
-    "radius_km" => 10.794888802249108,
+    "mass_solar" => 1.9702432327861144,
+    "radius_km" => 10.815283731873341,
     "mu" => 1.0,
     "b_E" => -1 / (360*(4*pi)^2),  # one conformally coupled scalar (Duff 1977)
     "b_F" =>  1 / (120*(4*pi)^2),
