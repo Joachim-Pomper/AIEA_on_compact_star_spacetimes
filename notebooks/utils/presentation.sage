@@ -1,7 +1,7 @@
 import IPython.display as disp
 def showme(expr, text=None):
     if text:
-        disp.display(disp.Math(text))
+        disp.display(disp.Math(text.strip()))
     disp.display(disp.Math(latex(expr)))
 
 
@@ -110,7 +110,7 @@ class DisectedDict():
 
     def display(self, show_tex=False):
 
-        disp.display(disp.Math(self.name+" = "))
+        disp.display(disp.Math(self.name+" ="))
         for idx in range(len(self.coeff_vars)):
             coeff_var = self.coeff_vars[idx]
             coeff_val = self.coeff_vals[idx]

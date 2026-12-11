@@ -1,10 +1,10 @@
 # Compare the Tolman VII spacetime with SLy4 neutron stars.
 #
 # The SLy4 EOS (CompOSE table, BPS outer crust below it) gives a mass-radius sequence.
-# Its star at the Tolman VII causality limit, compactness 0.269, defines a Tolman VII
-# star (mu = 1), whose exact EOS gives a second sequence. The script plots both EOS,
-# both sequences, and the radial profiles and metric functions of the two stars at the
-# causality limit, and saves the sequences to an HDF5 file.
+# Its star at compactness 0.269, just below the Tolman VII causality limit 0.2698,
+# defines a Tolman VII star (mu = 1), whose exact EOS gives a second sequence. The
+# script plots both EOS, both sequences, and the radial profiles and metric functions of
+# the two stars, and saves the sequences to an HDF5 file.
 #
 # Run from the repository root:
 #     julia --project=.julia-env scripts/tolman_vii_sly4_comparison.jl
@@ -40,7 +40,7 @@ const PER_CM3_TO_PER_FM3 = 1e-39
 const CRUST_TRANSITION_DENSITY = 1e-7  # fm^-3, lowest RG(SLY4) density; BPS below it
 const MINIMUM_CENTRAL_PRESSURE = 1e34 * CGS_TO_TOV  # 1e34 erg cm^-3
 const N_SEQUENCE_STARS = 512
-const COMPACTNESS_CAUSAL = 0.269  # Tolman VII sound speed below c for smaller C
+const COMPACTNESS_CAUSAL = 0.269  # just below the Tolman VII causality limit 0.2698
 const COMPACTNESS_CRITICAL = 0.3862  # Tolman VII central pressure diverges, z(0) = 0
 const MAXIMUM_RADIUS_KM = 12.5
 const N_OUTPUT_STARS = 100
