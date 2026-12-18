@@ -1,7 +1,8 @@
 # Anomaly-induced effective action in compact-star spacetimes
 
-Code accompanying the paper *On the Riegert–Mottola–Vaulin anomaly-induced effective
-action in compact-star spacetimes with stellar boundary* (J. Pomper).
+Code accompanying the paper *On the Riegert–Mottola–Mazur–Vaulin anomaly-induced effective
+action in compact-star spacetimes with stellar boundary* (J. Pomper),
+[arXiv:2612.17621](https://arxiv.org/abs/2612.17621).
 
 SageMath notebooks derive the anomaly-induced stress-energy tensor (AISET) and its behavior
 at the core, at the stellar surface and at infinity. Julia scripts solve the conformalon
@@ -27,15 +28,22 @@ The scripts write data and figures to `outputs/`. The SageMath notebooks need Sa
 
 ## How to cite
 
-If you use this code or its results, please cite the paper (in preparation):
+If you use this code or its results, please cite the paper:
 
 ```bibtex
-@unpublished{Pomper:rmv_compact_stars,
+@article{Pomper:2026lvb,
     author = "Pomper, Joachim",
-    title  = "{On the Riegert--Mottola--Vaulin anomaly-induced effective action in compact-star spacetimes with stellar boundary}",
-    note   = "in preparation"
+    title = "{On the Riegert-Mottola-Mazur-Vaulin anomaly-induced effective action in compact-star spacetimes with stellar boundary}",
+    eprint = "2612.17621",
+    archivePrefix = "arXiv",
+    primaryClass = "gr-qc",
+    month = "12",
+    year = "2026"
 }
 ```
+
+The code version used for the results in arXiv:2612.17621v1 is the release tag
+[`v0.1_arXiv_v1`](https://github.com/Joachim-Pomper/AIEA_on_compact_star_spacetimes/tree/v0.1_arXiv_v1).
 
 The same reference is in [CITATION.cff](CITATION.cff).
 

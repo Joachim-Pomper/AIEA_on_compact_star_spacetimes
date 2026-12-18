@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper given under preferred-citation."
+type: software
+title: "Anomaly-induced effective action in compact-star spacetimes"
+authors:
+  - family-names: Pomper
+    given-names: Joachim
+repository-code: "https://github.com/Joachim-Pomper/AIEA_on_compact_star_spacetimes"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "On the Riegert–Mottola–Mazur–Vaulin anomaly-induced effective action in compact-star spacetimes with stellar boundary"
+  authors:
+    - family-names: Pomper
+      given-names: Joachim
+  year: 2026
+  month: 12
+  url: "https://arxiv.org/abs/2612.17621"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.17621"
+      description: "arXiv e-print, gr-qc"
