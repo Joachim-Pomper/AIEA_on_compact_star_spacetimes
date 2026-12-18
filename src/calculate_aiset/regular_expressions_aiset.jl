@@ -778,6 +778,41 @@ function hgb_22(r, b0, b1, b2, b3, ht0, ht1, ht2, ht3)
 end
 
 
+function einstein_00(r, b0, b1, b2, b3, ht0, ht1, ht2, ht3)
+  """Evaluate the einstein_00 expression derived in aiset_generic.ipynb."""
+  result = 0
+  result += (ht1*r)
+  result += (3*ht0)
+  return result
+end
+
+
+function einstein_11(r, b0, b1, b2, b3, ht0, ht1, ht2, ht3)
+  """Evaluate the einstein_11 expression derived in aiset_generic.ipynb."""
+  result = 0
+  result += (b0*ht0*r^2)
+  result += (b0)
+  result += (ht0)
+  return result
+end
+
+
+function einstein_22(r, b0, b1, b2, b3, ht0, ht1, ht2, ht3)
+  """Evaluate the einstein_22 expression derived in aiset_generic.ipynb."""
+  result = 0
+  result += (1/4*b0^2*ht0*r^4)
+  result += (1/2*b1*ht0*r^3)
+  result += (1/4*b0*ht1*r^3)
+  result += (1/4*b0^2*r^2)
+  result += (3/2*b0*ht0*r^2)
+  result += (1/2*b1*r)
+  result += (1/2*ht1*r)
+  result += (b0)
+  result += (ht0)
+  return result
+end
+
+
 function hbr_00(r, b0, b1, b2, b3, ht0, ht1, ht2, ht3, b1p2ht1dr)
   """Evaluate the hbr_00 expression derived in aiset_generic.ipynb."""
   result = 0
